@@ -24,6 +24,30 @@
           "value": "肯定答案将表明，对每个这样的固定点，其轨道盆中都有无穷多个起点，各起点的素因子集合两两不交。"
         }
       },
+      "review": {
+        "boundary_cases": "The rank index is strictly positive and the basin hitting time can be zero. The fixed-point threshold is strict. The coprimality condition applies when the members are distinct.",
+        "correspondence": {
+          "conclusion": "For every such point, an infinite subset of its basin has greatest common divisor one for every pair of distinct members.",
+          "correspondence": "The natural minimum, iteration, basin comprehension, guarded universal binder and existential infinite pairwise coprime set give the positive proposition asked about by the conjecture.",
+          "definitions": "The introduction gives the Fibonacci recurrence, defines the rank by a least positive divisibility index and defines an orbit to include its starting value. The paragraph after Definition One dot Four defines the basin by reaching the prescribed point.",
+          "hypotheses": "Inputs are positive integers. The chosen terminal point is greater than five and fixed by the rank. Each member may reach it in its own nonnegative number of iterations.",
+          "reviewer": "site-review-QJVLM-ZziRsFHhCWisMh8jTKKD8fX3CMN24AphxFZrs",
+          "scope": "The scope is the four authors' conjecture at the end of Section Three. Their independent Section One question groups starting values by exact first hitting time.",
+          "source_statement": "The last standalone paragraph of Section Three in the publisher's version of record conjectures infinitely many relatively prime elements in the basin of every fixed point greater than five."
+        },
+        "dependencies": "The target uses Mathlib's natural Fibonacci function, divisibility, natural infimum, function iteration, sets, and natural coprimality. The paper's periodicity observation explains the interpretation of the infimum for positive moduli.",
+        "domains": "Natural numbers encode the nonnegative Fibonacci indices and iteration counts. The rank indices and basin members have explicit positivity constraints. The strict bound on the natural terminal value entails its positivity.",
+        "evidence": {
+          "audit_sha256": "9ada253ce82c71cff2dd75a2abcc2dad41ffe973cb9fdad33e0cd09724de0b62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa4d155623d3ce7ad010906400aab9c0a894ec60008e3eea8c2adb5d9bb12ec5"
+        },
+        "nonvacuity": "Positive Pisano periods ensure nonempty rank index sets. The paper's examples include the eligible fixed point twelve, and any eligible fixed point belongs to its own basin at time zero.",
+        "preparer": "site-publication-5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
+        "reviewer": "site-review-QJVLM-ZziRsFHhCWisMh8jTKKD8fX3CMN24AphxFZrs",
+        "source_sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8",
+        "target_digest": "dc6d7f0439e96553c2db4ecaa1f0740e0ac8c555b9b022dfa6cc5ac4526fceed"
+      },
       "source": {
         "authors": [
           "Molly Fitzgibbons",
@@ -37,7 +61,7 @@
         "revision": "5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
         "sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc6d7f0439e96553c2db4ecaa1f0740e0ac8c555b9b022dfa6cc5ac4526fceed"
     }
   }
