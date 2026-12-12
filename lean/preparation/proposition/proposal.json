@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, define its Fibonacci order of appearance by\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}\\mid n\\mid F_j\\}.\n$$",
+      "id": "appearance-order",
+      "lean_fragment": "let z : ℕ → ℕ := fun n => sInf {j : ℕ | 0 < j ∧ n ∣ Nat.fib j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $z^k$ for the $k$-fold iterate of $z$, with $z^0(n)=n$. For a fixed point $x$ of $z$, so that $z(x)=x$, define its orbit basin by\n\n$$\n\\Omega_x=\\{n\\in\\mathbb Z_{>0}\\mid \\exists k\\in\\mathbb Z_{\\ge 0},\\ z^k(n)=x\\}.\n$$",
+      "id": "iteration-and-basin",
+      "lean_fragment": "let basin : ℕ → Set ℕ := fun x => {n | 0 < n ∧ ∃ k : ℕ, (z^[k]) n = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed point $x>5$",
+      "id": "eligible-fixed-points",
+      "lean_fragment": "∀ x : ℕ, 5 < x → z x = x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist an infinite subset $S\\subseteq\\Omega_x$",
+      "id": "infinite-basin-subset",
+      "lean_fragment": "∃ S : Set ℕ, S.Infinite ∧ S ⊆ basin x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\gcd(m,n)=1$ for all distinct $m,n\\in S$?",
+      "id": "pairwise-coprimality",
+      "lean_fragment": "S.Pairwise Nat.Coprime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture for every fixed point greater than five. For each such point it asks for an infinite set of positive starting values that reach that point and for which any two distinct members are coprime.",
+      "credit": "Molly Fitzgibbons, Mohammad Javaheri, Steven J. Miller, and Amanda Verga pose the conjecture in the final paragraph of Section Three of Dynamics of the Fibonacci Order of Appearance Map, published online in December 2025. Their Theorem Three dot Three supplies families of orbit witnesses and proves basin infinitude. The same authors independently ask about pairwise coprimality at a prescribed first hitting time in Section One.",
+      "motivation": "The order of appearance sends a positive integer to the first positive Fibonacci index at which it divides the Fibonacci number. The paper shows that each basin of a fixed point greater than five is infinite by giving families of multiples of that point. The conjecture asks whether every such basin contains infinitely many starting values whose prime divisor sets are pairwise disjoint.",
+      "statement": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$. For each positive integer $n$, define its Fibonacci order of appearance by\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}\\mid n\\mid F_j\\}.\n$$\n\nWrite $z^k$ for the $k$-fold iterate of $z$, with $z^0(n)=n$. For a fixed point $x$ of $z$, so that $z(x)=x$, define its orbit basin by\n\n$$\n\\Omega_x=\\{n\\in\\mathbb Z_{>0}\\mid \\exists k\\in\\mathbb Z_{\\ge 0},\\ z^k(n)=x\\}.\n$$\n\nFor every fixed point $x>5$, does there exist an infinite subset $S\\subseteq\\Omega_x$ such that $\\gcd(m,n)=1$ for all distinct $m,n\\in S$?",
+      "title": "Pairwise coprime integers in each Fibonacci fixed-point basin"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个大于五的固定点分别要求一个无限集。集合中的每个元素都是能到达该固定点的正整数起点，任意两个不同的元素都互素。",
+      "credit": "莫莉·菲茨吉本斯、穆罕默德·贾瓦赫里、史蒂文·米勒和阿曼达·韦尔加在《斐波那契出现阶映射的动力学》第三节末段提出此猜想，正式版于二〇二五年十二月在线发表。四位作者的定理三点三构造了能到达固定点的起点族，并给出轨道盆的无限性。他们也在第一节独立提出了关于指定首次到达步数的两两互素问题。",
+      "motivation": "斐波那契出现阶把正整数映到它首次整除斐波那契数的正下标。原论文通过构造固定点的倍数，证明每个大于五的固定点的轨道盆都是无限的。这个猜想进一步问，每个这样的轨道盆能否选出无穷多个起点，使这些起点的素因子集合两两不交。",
+      "statement": "设 $(F_j)_{j\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{j+2}=F_{j+1}+F_j$。对每个正整数 $n$，定义它的斐波那契出现阶为\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}\\mid n\\mid F_j\\}.\n$$\n\n记 $z^k$ 为 $z$ 的第 $k$ 次迭代，约定 $z^0(n)=n$。对满足 $z(x)=x$ 的固定点 $x$，定义它的轨道盆为\n\n$$\n\\Omega_x=\\{n\\in\\mathbb Z_{>0}\\mid \\exists k\\in\\mathbb Z_{\\ge 0},\\ z^k(n)=x\\}.\n$$\n\n是否对每个大于 $5$ 的固定点 $x$，都存在无限子集 $S\\subseteq\\Omega_x$，使得 $S$ 中任意两个不同的元素 $m,n$ 都满足 $\\gcd(m,n)=1$？",
+      "title": "斐波那契出现阶映射的固定点轨道盆中的两两互素整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182201-DE93-FitzgibbonsPairwiseCoprimeInEachFibonacciFixedPointBasin",
+  "review_scope": {
+    "boundary_cases": "The rank index is strictly positive and the basin hitting time can be zero. The fixed-point threshold is strict. The coprimality condition applies when the members are distinct.",
+    "correspondence": {
+      "conclusion": "For every such point, an infinite subset of its basin has greatest common divisor one for every pair of distinct members.",
+      "correspondence": "The natural minimum, iteration, basin comprehension, guarded universal binder and existential infinite pairwise coprime set give the positive proposition asked about by the conjecture.",
+      "definitions": "The introduction gives the Fibonacci recurrence, defines the rank by a least positive divisibility index and defines an orbit to include its starting value. The paragraph after Definition One dot Four defines the basin by reaching the prescribed point.",
+      "hypotheses": "Inputs are positive integers. The chosen terminal point is greater than five and fixed by the rank. Each member may reach it in its own nonnegative number of iterations.",
+      "reviewer": "site-review-QJVLM-ZziRsFHhCWisMh8jTKKD8fX3CMN24AphxFZrs",
+      "scope": "The scope is the four authors' conjecture at the end of Section Three. Their independent Section One question groups starting values by exact first hitting time.",
+      "source_statement": "The last standalone paragraph of Section Three in the publisher's version of record conjectures infinitely many relatively prime elements in the basin of every fixed point greater than five."
+    },
+    "dependencies": "The target uses Mathlib's natural Fibonacci function, divisibility, natural infimum, function iteration, sets, and natural coprimality. The paper's periodicity observation explains the interpretation of the infimum for positive moduli.",
+    "domains": "Natural numbers encode the nonnegative Fibonacci indices and iteration counts. The rank indices and basin members have explicit positivity constraints. The strict bound on the natural terminal value entails its positivity.",
+    "nonvacuity": "Positive Pisano periods ensure nonempty rank index sets. The paper's examples include the eligible fixed point twelve, and any eligible fixed point belongs to its own basin at time zero.",
+    "preparer": "site-publication-5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
+    "reviewer": "site-review-QJVLM-ZziRsFHhCWisMh8jTKKD8fX3CMN24AphxFZrs",
+    "source_sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8",
+    "target_digest": "dc6d7f0439e96553c2db4ecaa1f0740e0ac8c555b9b022dfa6cc5ac4526fceed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Molly Fitzgibbons",
+      "Mohammad Javaheri",
+      "Steven J. Miller",
+      "Amanda Verga"
+    ],
+    "locator": "§3, “Infinitely Many Orbits End in Each Fixed Point,” final standalone paragraph after the displayed example for Ω₁₂ and immediately before §4.",
+    "path": "README.md",
+    "prior_credit": "Fitzgibbons, Javaheri, Miller, and Verga posed this conjecture at the end of §3. Their Theorem 3.3 supplies explicit families of multiples of the fixed point and gives infinitude of each basin for fixed points greater than five.",
+    "revision": "5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
+    "sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8"
+  },
+  "source_digest": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8",
+  "sources": {
+    "README.md": {
+      "sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let z : ℕ → ℕ := fun n => sInf {j : ℕ | 0 < j ∧ n ∣ Nat.fib j}\n  let basin : ℕ → Set ℕ := fun x => {n | 0 < n ∧ ∃ k : ℕ, (z^[k]) n = x}\n  ∀ x : ℕ, 5 < x → z x = x →\n    ∃ S : Set ℕ, S.Infinite ∧ S ⊆ basin x ∧ S.Pairwise Nat.Coprime\n",
+    "state": "preparing",
+    "target_digest": "dc6d7f0439e96553c2db4ecaa1f0740e0ac8c555b9b022dfa6cc5ac4526fceed"
+  },
+  "target_id": "proposition"
+}
