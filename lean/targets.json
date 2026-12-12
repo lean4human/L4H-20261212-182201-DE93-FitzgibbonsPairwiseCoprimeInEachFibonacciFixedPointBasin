@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182201-DE93-FitzgibbonsPairwiseCoprimeInEachFibonacciFixedPointBasin",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$. For each positive integer $n$, define its Fibonacci order of appearance by\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}\\mid n\\mid F_j\\}.\n$$\n\nWrite $z^k$ for the $k$-fold iterate of $z$, with $z^0(n)=n$. For a fixed point $x$ of $z$, so that $z(x)=x$, define its orbit basin by\n\n$$\n\\Omega_x=\\{n\\in\\mathbb Z_{>0}\\mid \\exists k\\in\\mathbb Z_{\\ge 0},\\ z^k(n)=x\\}.\n$$\n\nFor every fixed point $x>5$, does there exist an infinite subset $S\\subseteq\\Omega_x$ such that $\\gcd(m,n)=1$ for all distinct $m,n\\in S$?",
+          "title": "Pairwise coprime integers in each Fibonacci fixed-point basin",
+          "value": "An affirmative answer would show that every such basin contains infinitely many starting values with disjoint sets of prime divisors."
+        },
+        "zh": {
+          "statement": "设 $(F_j)_{j\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{j+2}=F_{j+1}+F_j$。对每个正整数 $n$，定义它的斐波那契出现阶为\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}\\mid n\\mid F_j\\}.\n$$\n\n记 $z^k$ 为 $z$ 的第 $k$ 次迭代，约定 $z^0(n)=n$。对满足 $z(x)=x$ 的固定点 $x$，定义它的轨道盆为\n\n$$\n\\Omega_x=\\{n\\in\\mathbb Z_{>0}\\mid \\exists k\\in\\mathbb Z_{\\ge 0},\\ z^k(n)=x\\}.\n$$\n\n是否对每个大于 $5$ 的固定点 $x$，都存在无限子集 $S\\subseteq\\Omega_x$，使得 $S$ 中任意两个不同的元素 $m,n$ 都满足 $\\gcd(m,n)=1$？",
+          "title": "斐波那契出现阶映射的固定点轨道盆中的两两互素整数",
+          "value": "肯定答案将表明，对每个这样的固定点，其轨道盆中都有无穷多个起点，各起点的素因子集合两两不交。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Molly Fitzgibbons",
+          "Mohammad Javaheri",
+          "Steven J. Miller",
+          "Amanda Verga"
+        ],
+        "locator": "§3, “Infinitely Many Orbits End in Each Fixed Point,” final standalone paragraph after the displayed example for Ω₁₂ and immediately before §4.",
+        "path": "README.md",
+        "prior_credit": "Fitzgibbons, Javaheri, Miller, and Verga posed this conjecture at the end of §3. Their Theorem 3.3 supplies explicit families of multiples of the fixed point and gives infinitude of each basin for fixed points greater than five.",
+        "revision": "5d1f4d9144002a1fc5dcaf71b594b9d90248c3aa",
+        "sha256": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8"
+      },
+      "state": "preparing",
+      "target_digest": "dc6d7f0439e96553c2db4ecaa1f0740e0ac8c555b9b022dfa6cc5ac4526fceed"
+    }
+  }
 }
