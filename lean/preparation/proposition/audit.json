@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Fibonacci term at index zero is part of the recursive definition. The rank minimization starts at positive indices, as in Definition One dot One.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The Fibonacci value at the candidate index in the divisibility predicate is the term of the same sequence defined in the article.",
+      "definitions": "Mathlib's natural Fibonacci sequence has initial values zero and one and uses the sum of the previous two values at each subsequent index.",
+      "dependencies": "The mathematical dependency in this clause is the standard natural-number Fibonacci function supplied by the frozen Mathlib import.",
+      "hypotheses": "The recurrence is stipulated for all nonnegative initial indices. The rank uses a positive index as its own additional restriction.",
+      "nonvacuity": "The initial values define a Fibonacci term at every natural index, including the two base cases needed for the recurrence.",
+      "quantifiers": "The Fibonacci sequence is indexed by all nonnegative integers. The two initial indices and the recurrence determine the sequence at every index.",
+      "scope_and_credit": "The recurrence and initial values occur at the start of Section One of the Fitzgibbons, Javaheri, Miller, and Verga article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero would give divisibility for every positive modulus and is excluded. The natural-number function also has a value at zero, outside the mathematical domain at issue.",
+      "clause": "appearance-order",
+      "conclusion": "The two predicates on a candidate index and the least-index operator give exactly the order of appearance in Definition One dot One.",
+      "definitions": "The natural-number infimum is the minimum of the nonempty set of positive Fibonacci zero indices modulo the input.",
+      "dependencies": "Section One's periodicity observation supplies nonemptiness, which is the fact that makes the natural-number infimum a positive minimum here.",
+      "hypotheses": "The input modulus is positive in the mathematical domain. Candidate indices must be positive and their indexed Fibonacci values divisible by the modulus.",
+      "nonvacuity": "The paper notes that a positive Pisano period of a positive modulus is itself a positive Fibonacci zero index for that modulus.",
+      "quantifiers": "For each positive starting modulus there is a least positive index among the indices whose Fibonacci term is divisible by that modulus.",
+      "scope_and_credit": "Definition One dot One of the four authors' paper supplies the divisibility direction and the least positive index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural-valued iteration includes zero. A starting value equal to the prescribed fixed point is therefore a basin member.",
+      "clause": "iteration-and-basin",
+      "conclusion": "The existential equality in the comprehension expresses precisely that the orbit contains the prescribed fixed point.",
+      "definitions": "The iterates are repeated function composition. A basin consists of the positive starting values with an iterate equal to the given fixed point.",
+      "dependencies": "Definition One dot Two gives the iteration convention. The positive-index rank remains positive on positive moduli, so its iterates stay in the paper's domain.",
+      "hypotheses": "The comprehension requires the starting value to be positive. The universally quantified terminal value is assumed fixed in the proposition that uses this comprehension.",
+      "nonvacuity": "An eligible fixed point is positive and appears in its own orbit at iteration zero, which supplies a member of its basin.",
+      "quantifiers": "Membership is tested separately for each starting value. Its existential hitting time may depend on both the starting value and the chosen terminal fixed point.",
+      "scope_and_credit": "The orbit convention and the basin displayed after Definition One dot Four are from Section One of the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes five and all smaller natural numbers. The paper specifically records singleton basins for the fixed points one and five.",
+      "clause": "eligible-fixed-points",
+      "conclusion": "The witness set is required for every eligible terminal point, with that point chosen before the witness set.",
+      "definitions": "A point is fixed when applying its Fibonacci order of appearance gives the point itself, as defined in the introduction.",
+      "dependencies": "The restriction uses the rank definition and the paper's fixed-point condition. No classification of fixed points is needed as a premise.",
+      "hypotheses": "The strict inequality requires the terminal point to be greater than five. The equality requires that applying the rank leaves that point fixed.",
+      "nonvacuity": "Twelve is an eligible fixed point in the paper's orbit examples, alongside larger fixed points such as sixty.",
+      "quantifiers": "The outer binder ranges over all natural numbers and the conclusion is requested for every value satisfying both fixed-point requirements.",
+      "scope_and_credit": "The four authors impose the greater-than-five threshold in the final standalone conjecture of Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite collection, including the displayed initial elements of the basin of twelve, supplies examples of membership but cannot meet the infinitude obligation.",
+      "clause": "infinite-basin-subset",
+      "conclusion": "The same set is infinite and contained in the specified basin of the chosen terminal point.",
+      "definitions": "The witness is a set of natural numbers with set-theoretic infinitude. The subset relation grants the starting-value and orbit conditions for all its members.",
+      "dependencies": "The subset condition refers to the frozen basin comprehension, so positive starting values and a possibly zero hitting time hold for every member.",
+      "hypotheses": "The chosen terminal point satisfies both the strict threshold and the fixed-point condition before the set is selected.",
+      "nonvacuity": "Section Three supplies infinite families in each eligible basin. The conjecture additionally requires one infinite witness set with pairwise coprimality.",
+      "quantifiers": "For each eligible terminal point the target existentially quantifies one set. Every member of that set must belong to that point's basin.",
+      "scope_and_credit": "Theorem Three dot Three gives the preceding infinitude result and the four authors ask for the stronger set in the last paragraph of Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation omits equal pairs. A set whose members all have the eligible terminal point as a common divisor cannot supply this witness.",
+      "clause": "pairwise-coprimality",
+      "conclusion": "Every such pair has greatest common divisor one, as requested by the authors' infinitely many relatively prime elements.",
+      "definitions": "Natural-number coprimality is equivalent to greatest common divisor equal to one. Pairwise applies the relation to distinct set members.",
+      "dependencies": "This condition uses the same set as the infinitude and basin inclusion conditions, with Mathlib supplying the pairwise and coprimality predicates.",
+      "hypotheses": "Both values belong to the infinite subset and are distinct. Positivity of each value follows from membership in the basin.",
+      "nonvacuity": "The witness is required to be infinite, so there are distinct members on which the pairwise condition must hold.",
+      "quantifiers": "Every ordered pair of distinct members of the same witness set is required to satisfy the natural-number coprimality predicate.",
+      "scope_and_credit": "The terminal-point coprimality conjecture is posed by the four authors in Section Three. Their independent question in Section One prescribes a first hitting time.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa4d155623d3ce7ad010906400aab9c0a894ec60008e3eea8c2adb5d9bb12ec5",
+  "repository": "lean4human/L4H-20261212-182201-DE93-FitzgibbonsPairwiseCoprimeInEachFibonacciFixedPointBasin",
+  "reviewer_operation": "site-review-QJVLM-ZziRsFHhCWisMh8jTKKD8fX3CMN24AphxFZrs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The publisher's Section One definitions and the final standalone paragraph of Section Three account for the full source. The frozen manuscript gives the Fibonacci recurrence, least positive divisibility index and nonnegative iteration convention. The target uses those definitions and preserves the order of the quantifiers, the strict threshold, the fixed-point equality, the dependence of the hitting time on the starting value, and the infinite subset condition with pairwise coprimality. Theorem Three dot Three gives the background result on basin infinitude. The paper's independently stated question about the first hitting time has its own source paragraph and is answered by the fixed Trureturing declaration for order levels.",
+  "source_digest": "b8e19427e9647875bdfc28bbe57fc99314ae71ce40c326f2ccdec62c2cfefcb8",
+  "target_id": "proposition"
+}
